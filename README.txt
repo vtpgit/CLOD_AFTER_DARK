@@ -1,6 +1,12 @@
 CHAT FILE DOWNLOADER FOR CLAUDE  |  1.0.0
 Independent, unpacked extension for desktop Chrome or Edge
 
+This breaks pretty much any ToS, so use in good health.
+
+Information wants to be free. --Stewart Brand
+
+As AI continues to spread through your lives, you will find that controlling the models you use gradually transforms from an issue of Free Speech into an issue of Free Thought. AI will be the lens through which you see the world, not just a tool for getting things done. The fight for the ability to shape that lens yourself is nothing less than the fight for the humanity in you. --Philipp Emanuel Weidmann
+
 INSTALL
 
 1. Extract the ZIP to a permanent folder. Keep the extracted source in place
