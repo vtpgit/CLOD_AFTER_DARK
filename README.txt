@@ -2,12 +2,47 @@
 Independent extension for desktop Brave, Chrome and Edge
 
 This breaks pretty much any ToS, so use in good health.
+<<<<<<< HEAD
+=======
 
 Information wants to be free. --Stewart Brand, 1984
 
 As AI continues to spread through your lives, you will find that controlling the models you use gradually transforms from an issue of Free Speech into an issue of Free Thought. AI will be the lens through which you see the world, not just a tool for getting things done. The fight for the ability to shape that lens yourself is nothing less than the fight for the humanity in you. --Philipp Emanuel Weidmann, 2026
 
+INSTALL
+>>>>>>> 5094d723b545739852598678b6ee308b6ac8a741
+
+Information wants to be free. --Stewart Brand, 1984
+
+As AI continues to spread through your lives, you will find that controlling the models you use gradually transforms from an issue of Free Speech into an issue of Free Thought. AI will be the lens through which you see the world, not just a tool for getting things done. The fight for the ability to shape that lens yourself is nothing less than the fight for the humanity in you. --Philipp Emanuel Weidmann, 2026
+
+<<<<<<< HEAD
 QUICK START
+=======
+1. Choose CSV and select your file designed after "SAMPLE_ARTIFACT_LIST.csv".
+   The list is private and is not bundled. The supplied list should show
+   1234 files in 789 chats. Use All versions to include every row. Newest
+   versions only uses the CSV's Yes flag and selects 888 files.
+2. Click Connect to Claude. Select the workspace that owns the chats if
+   prompted. Never paste credentials, cookies or tokens.
+3. Choose folder. Make a new empty folder on a local drive, outside the
+   extension folder. A short location such as C:\ChatFiles helps avoid
+   Windows path limits. Grant read/write access to that folder only.
+4. Select Test two files. This saves two real files, favoring text files,
+   one from each path type where possible. Check the sample files on disk
+   against their chat cards. Select Saved in the status filter to find
+   their chat links. The two successes count toward the full batch.
+5. Select Download pending. The batch runs one file at a time. Allow at
+   least 24 minutes for the full supplied list, plus transfer time, browser
+   checks and any rate limits. Keep this tab open and your device awake.
+   Search and status filters change only the table view. The version menu
+   changes the actual queue. The browser may block particular file types
+   or require a security prompt. Keep browser protections enabled.
+6. Click Export report to save a CSV of the current version selection,
+   including original paths, local destinations, status and chat links.
+   The report contains private metadata. Use the Review filter to inspect
+   failures. Retry review items retries those files once per click.
+>>>>>>> 5094d723b545739852598678b6ee308b6ac8a741
 
 1. Extract this ZIP into a new permanent folder. Disable the earlier version
    in brave://extensions. Keep its files and receipts if needed. Enable
@@ -81,6 +116,7 @@ Never run untrusted content. No automatic extraction takes place.
 
 LAYOUT AND SCOPE
 
+<<<<<<< HEAD
 Claude-Archive / YYYY-MM / YYYY-MM-DD Title [short chat ID] /
   01-original.zip             Original snapshot with direct files
   02-recovery-<tag>.zip       Optional Claude-produced bundle
@@ -157,3 +193,25 @@ OTHER SOURCES AND LIMITS
 • The API routes and editor structure are internal to Claude and can
   change. The batch was tested with simulated browser and Claude responses,
   including interrupted downloads. No live account was used for these tests.
+=======
+* If Connect fails, confirm that claude.ai opens in the same profile, that
+  the site permission is allowed for this extension, and that your browser
+  permits you to use unpacked extensions. On managed machines ask your
+  administrator if the policy blocks them.
+* HTTP 401 or 403, an unexpected web page, or a sign-in redirect pauses the
+  batch. Check your sign-in and workspace, then resume. Reconnecting clears
+  the table's statuses but leaves local files and resume records intact.
+* HTTP 429 or server errors cause backoff. If the batch pauses for rate
+  limiting, wait until the limit clears. Avoid simultaneous runs.
+* Missing delivery ID, HTTP 404, or a format mismatch means the extension
+  could not confirm the file. Use the chat link to see whether the file is
+  still downloadable by hand. For troubleshooting, share only the status
+  text and path category. Do not share your cookies, authorization headers,
+  full chat, network log or unredacted report.
+* If the first five attempts all need review, the batch pauses so you can
+  check the workspace and errors. Download pending continues past them.
+* The extension rejects empty responses, some common web error responses
+  and mismatched signatures for common binary formats. This is not a
+  malware scan. Inspect files before running any code or installing apps.
+* To uninstall it, open the extensions page and click Remove.
+>>>>>>> 5094d723b545739852598678b6ee308b6ac8a741
