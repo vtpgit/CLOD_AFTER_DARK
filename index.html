@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chat file downloader</title>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.mjs"></script>
+</head>
+<body>
+<header><div class="wrap brand">
+<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4v16m-7-7 7 7 7-7M5 20v6h22v-6"/></svg>
+Chat file downloader <span>Independent extension for Claude</span>
+</div></header>
+<main class="wrap">
+<div class="heading"><div><h1>Save your chat files</h1>
+<p>Sign in at <a href="https://claude.ai/" target="_blank" rel="noreferrer">claude.ai ↗</a> in this browser profile. Keep this tab open during the download.</p></div>
+<button id="export" disabled>Export report ↓</button></div>
+<section class="settings">
+<div><h2>1 &nbsp; File list</h2>
+<button id="choose">Choose CSV</button><input type="file" accept=".csv,text/csv" id="csv" hidden>
+<p id="list">Select your original file list.</p></div>
+<div><h2>2 &nbsp; Claude workspace</h2>
+<button id="connect">Connect to Claude</button>
+<select id="org" aria-label="Claude workspace" hidden></select>
+<p id="account">Uses your existing sign-in.</p></div>
+<div><h2>3 &nbsp; Destination</h2>
+<button id="dest">Choose folder</button>
+<p id="folder">Use a new, empty local folder.</p></div>
+</section>
+<section class="progress">
+<div class="row"><div><h2 id="count">No files loaded</h2>
+<p id="summary">One folder per chat. Existing files are left in place.</p></div>
+<select id="scope" aria-label="Versions to save" disabled>
+<option value="all">All versions</option>
+<option value="latest">Newest versions only</option>
+</select></div>
+<div class="meter"><i id="ok"></i><i id="bad"></i></div>
+<div class="row"><div class="numbers">
+<span><strong id="done">0</strong> saved</span><span><strong id="existing">0</strong> existing</span><span><strong id="review">0</strong> to review</span><span><strong id="pending">0</strong> pending</span>
+</div><span id="size"></span></div>
+<div class="actions">
+<button id="test" disabled>Test two files</button>
+<button id="run" class="primary" disabled>Download pending</button>
+<button id="retry" disabled>Retry review items</button>
+<button id="pause" hidden>Pause after file</button>
+</div>
+<div id="message" role="status">Test a small sample first. Open the saved files to confirm they match.</div>
+</section>
+<div class="row bar"><h2>File queue</h2><div class="filters">
+<input type="search" placeholder="Search files and chats" id="search" aria-label="Search files and chats">
+<select id="filter" aria-label="Filter by status"><option>All statuses</option><option>Pending</option><option>Saved</option><option>Existing</option><option>Review</option></select>
+</div></div>
+<section class="table"><table><thead><tr><th>File</th><th>Chat</th><th>Status</th><th>Details</th></tr></thead><tbody id="items"></tbody></table>
+<div class="row pagination"><span id="range"></span><div><button id="prev">Previous</button> <button id="next">Next</button></div></div>
+</section>
+<footer>Only claude.ai receives network requests. Chat data is processed in memory. Resume records contain a hashed identifier, size and modification time. Your report includes private chat links.</footer>
+</main>
+</body>
+</html>
