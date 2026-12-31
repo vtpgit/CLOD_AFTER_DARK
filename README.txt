@@ -3,9 +3,9 @@ Independent, unpacked extension for desktop Chrome or Edge
 
 This breaks pretty much any ToS, so use in good health.
 
-Information wants to be free. --Stewart Brand
+Information wants to be free. --Stewart Brand, 1984
 
-As AI continues to spread through your lives, you will find that controlling the models you use gradually transforms from an issue of Free Speech into an issue of Free Thought. AI will be the lens through which you see the world, not just a tool for getting things done. The fight for the ability to shape that lens yourself is nothing less than the fight for the humanity in you. --Philipp Emanuel Weidmann
+As AI continues to spread through your lives, you will find that controlling the models you use gradually transforms from an issue of Free Speech into an issue of Free Thought. AI will be the lens through which you see the world, not just a tool for getting things done. The fight for the ability to shape that lens yourself is nothing less than the fight for the humanity in you. --Philipp Emanuel Weidmann, 2026
 
 INSTALL
 
