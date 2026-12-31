@@ -19,10 +19,10 @@ INSTALL
 
 SAVE A SAMPLE FIRST
 
-1. Choose CSV and select the original "Chat files not in the export.csv".
+1. Choose CSV and select your file designed after "SAMPLE_ARTIFACT_LIST.csv".
    The list is private and is not bundled. The supplied list should show
-   1,169 files in 129 chats. Use All versions to include every row. Newest
-   versions only uses the CSV's Yes flag and selects 827 files.
+   1234 files in 789 chats. Use All versions to include every row. Newest
+   versions only uses the CSV's Yes flag and selects 888 files.
 2. Click Connect to Claude. Select the workspace that owns the chats if
    prompted. Never paste credentials, cookies or tokens.
 3. Choose folder. Make a new empty folder on a local drive, outside the
@@ -104,6 +104,3 @@ TROUBLESHOOTING
   and mismatched signatures for common binary formats. This is not a
   malware scan. Inspect files before running any code or installing apps.
 * To uninstall it, open the extensions page and click Remove.
-
-Development checks used the actual CSV and simulated network and folder
-responses. No live account downloads were made during development.
