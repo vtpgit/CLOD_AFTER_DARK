@@ -58,7 +58,7 @@ export async function recover(client,org,id,original,show=()=>{},opts={}){
   };
   const snapshot=original.plan;
   const load=()=>io.load(client,org,{id});
-  if(state?.complete&&await io.present(state.bundle)&&await io.present(state.report))
+  if(state?.complete&&(!io.root||state.destination===io.root)&&await io.present(state.bundle)&&await io.present(state.report))
     return {...state.result,prior:true};
   if(!await io.present(original))throw Error("Original archive unavailable. No prompt sent.");
   show("Checking original chat before recovery…");
@@ -67,6 +67,10 @@ export async function recover(client,org,id,original,show=()=>{},opts={}){
   if(!state&&existing.length){
     if(existing.length!==1||!valid(existing[0]))throw Error("Multiple earlier recovery requests. No prompt sent.");
     state={token:existing[0],phase:"found",plan:snapshot};commit();
+  }
+  if(state&&io.root&&state.destination!==io.root){
+    // Carry forward only the request token. A fresh backup must get its own local copies.
+    state={token:state.token,phase:"found",plan:snapshot,destination:io.root};commit();
   }
   const resumed=!!state;
   if(!state){
@@ -79,7 +83,7 @@ export async function recover(client,org,id,original,show=()=>{},opts={}){
       throw Error("Original archive or conversation changed. No prompt sent.");
     if(io.cancel?.())throw Error("Recovery paused before sending.");
     if(store.getItem(key))throw Error("A recovery is already recorded for this chat.");
-    state={token:io.token(),phase:"armed",plan:snapshot,stamp:new Date().toISOString(),originalId:original.id};
+    state={token:io.token(),destination:io.root,phase:"armed",plan:snapshot,stamp:new Date().toISOString(),originalId:original.id};
     // Commit before the one operation that mutates a chat. Never auto-repeat an uncertain click.
     commit();
     const sent=await editor.send(request(state.token));
@@ -115,12 +119,22 @@ export async function recover(client,org,id,original,show=()=>{},opts={}){
     catch(e){if(e.stop||i===2)throw e;await io.wait(5000);}
   }
   const check=await inspectZip(bytes,state.plan.wanted);
-  const dir=state.plan.folder+"/02-recovery-"+state.token.slice(0,8);
+  const dir=io.root?original.folder+"/uploads/recovery-"+state.token.slice(0,8):state.plan.folder+"/"+state.plan.folder.split("/").at(-1)+" - Recovery-"+state.token.slice(0,8);
+  const detail={chatId:id,originalSnapshot:state.plan.snapshot,request:ask,replies,check};
+  if(io.collect){
+    if(editor)await editor.close();
+    return {deferred:true,bytes,detail,dir,finish(receipt){
+      state.bundle=receipt;state.report=receipt;state.hash=check.zipSha256;state.complete=true;
+      state.result={matched:check.matched,requested:check.requested,files:check.files.length,sha256:check.zipSha256,
+        archive:receipt.relative,report:"",snapshot:state.plan.snapshot};
+      state.phase="saved";commit();
+      return state.result;
+    }};
+  }
   if(!state.bundle||!await io.present(state.bundle)){
     state.bundle=await io.save(new Blob([bytes],{type:"application/zip"}),dir+".zip");
     state.hash=check.zipSha256;commit();
   }else if(state.hash!==check.zipSha256)throw Error("Previously downloaded ZIP changed. Review required.");
-  const detail={chatId:id,originalSnapshot:state.plan.snapshot,request:ask,replies,check};
   if(!state.report||!await io.present(state.report)){
     state.report=await io.save(new Blob([JSON.stringify(detail,null,2)],{type:"application/json"}),dir+".json");
   }

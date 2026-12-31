@@ -7,11 +7,11 @@
 <body>
 <header><div class="wrap brand">
 <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4v16m-7-7 7 7 7-7M5 20v6h22v-6"/></svg>
-Chat archives <span>Local backup for Claude · v3</span>
+Chat archives <span>Local backup for Claude · v3.2</span>
 <a href="index.html">CSV file downloader ↗</a></div></header>
 <main class="wrap">
 <div class="heading"><div><h1>Archive your conversations</h1>
-<p>Saved by month, date and chat under Downloads / Claude-Archive. Extract 01-original.zip to read the transcript.</p></div>
+<p>One backup folder per export. Open the backup index to browse conversations, uploads and artifacts.</p></div>
 <button id="report" disabled>Export run report ↓</button></div>
 <div id="startup">If this notice remains, install the extracted folder through brave://extensions → Developer mode → Load unpacked. Launch the extension from the toolbar.</div>
 <section class="setup">
@@ -31,13 +31,22 @@ Chat archives <span>Local backup for Claude · v3</span>
 <p id="hint"></p><button id="load">Load chats</button></div>
 <div><h2>3 &nbsp; Archive contents</h2>
 <select id="mode" aria-label="Contents"><option value="full">History + uploads + outputs</option><option value="text">Transcript and inline text only</option></select>
-<p>Includes a readable transcript, the source conversation JSON, a file manifest and SHA-256 checksums.</p>
+<select id="layout" aria-label="Download format">
+<option value="tree">Timestamped backup folder</option>
+<option value="group">Group chats into fewer ZIPs</option>
+<option value="single">One ZIP per chat</option>
+</select>
+<p id="layoutHint">Each chat gets its own folder with chat.json, index.html, uploads and artifacts.</p>
 <p>Archives are unencrypted. They include available thinking summaries and tool records.</p>
 </div>
 </section>
+<section class="destination" id="destination">
+<div class="row"><h2>Backup location</h2><div class="filters"><button id="pick">Choose parent folder</button><button id="defaults" hidden>Use Downloads</button><button id="restore" hidden>Resume last backup</button><button id="saveIndex" hidden>Save index</button><button id="fresh" hidden>New backup</button></div></div>
+<p id="pathInfo"></p><p id="helpFolder"></p>
+</section>
 <section class="recovery">
 <div><label for="auto"><input type="checkbox" id="auto"> <b>Automatically request ZIP recovery for failed uploads</b></label>
-<p id="explain">After the original ZIP is saved, this opens a Claude tab and sends one message in each affected chat. It changes chat history and uses your Claude quota. Leave the tab alone while recovery runs.</p></div>
+<p id="explain">After the original files are saved, this opens a Claude tab and sends one message in each affected chat. It changes chat history and uses your Claude quota. Leave the tab alone while recovery runs.</p></div>
 <span id="autoLabel">Read only</span></section>
 <section class="progress">
 <div class="row"><h2 id="count">No chats loaded</h2><span id="stats"></span></div>
@@ -46,7 +55,8 @@ Chat archives <span>Local backup for Claude · v3</span>
 <button id="run" class="primary" disabled>Archive pending</button>
 <button id="retry" disabled>Retry flagged chats</button>
 <button id="pause" hidden>Pause</button>
-<label><input id="resume" type="checkbox" checked> Skip prior downloads still on disk</label></div>
+<label><input id="resume" type="checkbox" checked> Skip completed items on disk</label></div>
+<div id="lastSave" hidden></div>
 <div id="message" role="status">Connect to list your workspace automatically. Keep this tab open for the entire run.</div>
 </section>
 <div class="row bar"><h2>Conversations</h2><div class="filters">
@@ -60,9 +70,12 @@ Chat archives <span>Local backup for Claude · v3</span>
 <table><thead><tr><th>Chat</th><th>Status</th><th>Messages</th><th>Results</th></tr></thead><tbody id="rows"></tbody></table>
 <div class="row pagination"><span>Search filters the table. Checked chats form the queue.</span><div><button id="prev">Previous</button> <button id="next">Next</button></div></div>
 </section>
+<details class="help"><summary>Brave asks for a save location each time</summary>
+<p>Open brave://settings/downloads. To save automatically, turn off “Ask where to save each file before downloading” for this run. This affects all downloads in this browser profile. Restore it afterward if you prefer. Keep security checks enabled.</p>
+<p>Canceling a save pauses the batch. If you previously saved archives with the same name, check brave://downloads before replacing any files.</p></details>
 <details class="help"><summary>Manual recovery if automatic delivery fails</summary>
 <p>Check for an existing recovery reply before using this manually. Only use this after saving the original chat. Pasting the request into Claude changes its history and consumes usage. Review the response. Load the live chat link again with skipping off to include the returned ZIP as a generated file.</p>
 <textarea id="prompt" aria-label="Recovery prompt" rows="5" readonly></textarea>
 <button id="copy">Copy prompt</button></details>
-<footer>Only claude.ai receives network requests. Downloads are built locally. A saved ZIP may contain only the files still available. Review manifest.json for details. The original CSV tool requires a browser with folder picker support.</footer>
+<footer>Only claude.ai receives network requests. The extension builds backups locally. The chat JSON records missing files. The original CSV tool requires a browser with folder picker support.</footer>
 </main></body></html>

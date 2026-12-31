@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "Chat Archive for Claude",
-  "version": "3.0.0",
-  "description": "Archive a Claude workspace by date. Optionally request upload recovery in chats with failed direct downloads.",
+  "version": "3.2.0",
+  "description": "Back up Claude chats in a timestamped folder with JSON, upload ZIPs, generated artifacts and an offline index.",
   "host_permissions": [
     "https://claude.ai/*"
   ],

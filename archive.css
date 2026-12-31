@@ -23,3 +23,10 @@ summary{cursor:pointer;font-weight:600}
 #autoLabel{background:#ebf4f1;color:#096553;white-space:nowrap;padding:5px 12px;border-radius:8px;font-size:13px;font-weight:600}
 #autoLabel.enabled{color:#904712;background:#fff0d8}
 @media(max-width:720px){.recovery{align-items:start;flex-direction:column;gap:10px}}
+
+#lastSave{padding:0 0 12px;font-size:13px;color:#216251;overflow-wrap:anywhere}
+#message{overflow-wrap:anywhere}
+
+.destination{margin-top:18px;padding:18px 24px}
+#pathInfo{color:#124f46;overflow-wrap:anywhere;font-weight:600;margin:10px 0 4px}
+#helpFolder{font-size:13px}

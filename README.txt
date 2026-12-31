@@ -1,157 +1,161 @@
-CHAT ARCHIVE FOR CLAUDE • 3.0.0
-Independent extension for desktop Brave, Chrome and Edge
+CHAT ARCHIVE FOR CLAUDE • 3.2.0
+Independent desktop extension for Brave, Chrome and Edge
 
 Information wants to be free. --Stewart Brand, 1984
 
 As AI continues to spread through your lives, you will find that controlling the models you use gradually transforms from an issue of Free Speech into an issue of Free Thought. AI will be the lens through which you see the world, not just a tool for getting things done. The fight for the ability to shape that lens yourself is nothing less than the fight for the humanity in you. --Philipp Emanuel Weidmann, 2026
 
-QUICK START
+UPDATE FROM VERSION 3 OR 3.1
 
-1. Extract this ZIP into a new permanent folder. Disable the earlier version
-   in brave://extensions. Keep its files and receipts if needed. Enable
-   Developer mode and use Load unpacked on the folder with manifest.json.
-   Launch v3 from the Extensions menu. Do not open the HTML file directly.
-2. Sign in at claude.ai in the same profile. Click Connect to Claude.
-   Select a workspace if asked. All chats in this workspace is the default.
-   The extension goes through the returned pages and checks every chat.
-   Switch workspaces and repeat if you have more than one.
-3. Check the listed count against the official export. Only chats the
-   workspace lists can appear. To test one, click Clear selection, search
-   by title and check that chat. Search by itself leaves other rows checked.
-4. Keep History + uploads + outputs selected. Turn on Automatically request
-   ZIP recovery for failed uploads if you want v3 to write to chats.
-   Test first selected chat executes your chosen mode, including recovery.
-   With recovery off the run is read-only. Check the result on disk.
-5. Clear the search, set All chats and click Select matching to select
-   the whole list. Start Archive and recover. No per-chat approval is
-   needed. This can take hours. Keep Brave, the dashboard and the network
-   running. Leave recovery tabs alone. Browser prompts and sign-in checks
-   can still require attention. The extension requests that the system
-   stay awake while it works. This cannot override a shutdown or lid close.
-6. Find the dated 00-index HTML file in Downloads / Claude-Archive at the
-   end of a batch. It links to your checked chats' local archives and logs.
-   Each original ZIP has its own index.html to open AFTER extracting it.
-   Export run report also saves JSON with statuses, errors and file details.
-   A single test makes the selected chat files without a batch index.
+Pause any running batch and close its dashboard. Extract this ZIP. Copy the
+extension files into the same unpacked extension folder, replacing the old
+extension files. Keep your downloaded backups separate. Open brave://extensions
+and click Reload on Chat Archive for Claude. Verify version 3.2.0. Using the
+same browser profile, installation and folder preserves recovery request
+records. Old backup files stay where they are. Folder mode creates a fresh
+copy and does not skip a chat just because it exists in a v3.1 ZIP.
 
-WHAT CAN CHANGE A CHAT
+NEW INSTALLATION
 
-Connecting and listing never submit prompts. Only full live runs with
-automatic recovery enabled can submit a message. The extension saves the
-original before it considers a prompt. It checks browser download state,
-reported existence and byte count. It does not independently read the
-entire saved ZIP back from disk. Keep your original ZIPs and browser
-download history intact while the job runs.
+Extract the extension to a permanent folder. Open brave://extensions, enable
+Developer mode and choose Load unpacked. Select the directory containing
+manifest.json. Launch Chat Archive for Claude from the toolbar. Opening its
+HTML files directly will not run the extension.
 
-For each chat it archives the returned conversation, generated files,
-available artifact content, text and upload records, trying file IDs and
-eligible workspace paths. It considers a prompt only after all usable
-direct routes for a named upload fail with a missing/rejected file response
-or a file content mismatch. An unnamed paste, a missing generated output,
-an artifact issue, a local size cap or a failed archive write alone will
-never trigger a prompt. Authentication, service and rate-limit failures can
-pause the queue. File access or format issues can require manual review.
+START A BACKUP
 
-When eligible, it rechecks the saved original, chat fingerprint, terminal
-assistant message and visible editor. It opens the Claude chat in a new
-tab and uses the reply box and Send button once. It skips changed chats,
-ambiguous branches, unfinished conversations, busy editors and recognized
-drafts or attachments. The new request asks for all original uploads in
-that chat in a uniquely named ZIP, with a manifest. It does not insert
-filenames or other untrusted chat text into the prompt. It asks Claude to
-avoid external tools, project files and prior instructions. Claude controls
-its own behavior and could still use connected tools or require approval.
-Disable unwanted connectors in Claude before running unattended. No tool
-approval dialogs are clicked by the extension. The new turn changes the
-chat's history and last activity and consumes quota. No chats are deleted.
+1. Sign in to claude.ai in the same browser profile and click Connect to
+   Claude. Choose the workspace that owns the chats. The default source
+   lists available chats automatically. All returned chats start selected.
+   Search only filters the table. Use Clear selection and check individual
+   chats if you want a subset.
+2. Leave History + uploads + outputs and Timestamped backup folder selected.
+3. Where available, use Choose parent folder once and grant access to a
+   writable directory. A short path such as C:\Backups helps on Windows.
+   This writes directly without a browser download dialog for each file.
+   If this option is unavailable you can use the Downloads location.
+4. For Downloads, temporarily turn off Ask where to save each file before
+   downloading in brave://settings/downloads. This changes the preference
+   for the whole profile. Restore it after the run. Keep browser safety
+   protections enabled. Downloads mode needs to create subdirectories, so
+   do not redirect individual files in a Save As window. The run pauses on
+   cancellation or an unexpected directory. If browser policy requires
+   prompts, Group chats into fewer ZIPs remains available.
+5. Run Test first selected chat to check the output. Testing uses your
+   selected mode, including recovery if you enabled it. The first test and
+   the remaining chats share the same timestamped folder. Start Archive
+   pending or Archive and recover. Leave the dashboard open during backup.
+6. Open index.html at the root to browse the results after a batch. When a
+   test covers just one of several selected chats the full index waits for
+   the batch. Use Save index to make one manually. Later indexes have dated
+   names to protect existing files. The dashboard shows the latest path.
 
-The extension looks for a ZIP with the exact requested name in the assistant
-response branch of its marked request. It checks the ZIP directory, paths,
-member CRCs and available manifest records. If validation succeeds it saves
-the returned ZIP directly beside the original, plus a JSON receipt with the
-new turns, hashes and coverage. Both files stay separate from the original.
-The recovery ZIP includes all accessible uploads, so duplicates are possible.
-A manifest match requires filename, ID where known, byte count and SHA-256
-for a unique member. A mismatch or missing manifest stays flagged even when
-the ZIP downloaded. Matching Claude's own manifest demonstrates consistency,
-not proof against a separately known original. Inspect important files.
-Never run untrusted content. No automatic extraction takes place.
+FOLDER LAYOUT
 
-LAYOUT AND SCOPE
+The root uses local time at the start of the first test or batch. For
+example, a start on 31 December 2026 at 14:05:09 creates
+Claude_Export_Backup_31-12-2026-14-0509.
 
-Claude-Archive / YYYY-MM / YYYY-MM-DD Title [short chat ID] /
-  01-original.zip             Original snapshot with direct files
-  02-recovery-<tag>.zip       Optional Claude-produced bundle
-  02-recovery-<tag>.json      Optional recovery log and integrity results
+The root contains an HTML index and a direct subfolder for each chat.
+Each subfolder name includes its creation date in UTC, a sanitized chat
+title and a short identifier. The date falls back to a dated message or
+“undated”. A title may be shortened for path length. The full source
+record is preserved inside chat.json.
 
-The folder date is the UTC creation day, falling back to the first dated
-message or undated. The browser may append numeric suffixes on reruns.
-01-transcript.zip is used for transcript-only mode. ZIP timestamps are
-fixed for portability. Use the actual dates in JSON and the transcript.
+  chat.json                Original chat object plus backup metadata
+  index.html               Readable offline transcript with branch links
+  uploads/uploads.zip      Original upload bytes and extracted text copies
+  artifacts/artifacts.zip  Generated outputs and available artifact source
+  uploads/recovery-*.zip   Optional additional original uploads from Claude
+  uploads/recovery-*.json  Optional recovery request, reply and checks
 
-Contents of 01-original.zip
-  index.html                  Readable offline transcript with parent links
-  conversation.json           Reserialized source conversation and branches
-  manifest.json               File mapping, failures, checksums and snapshot ID
-  SHA256SUMS.txt              SHA-256 of all other archive entries
-  uploads/                    Retrieved upload bytes
-  generated/                  Retrieved Claude outputs
-  artifacts/                  Available inline source or labeled edit fragments
-  extracted/                  Pasted or converted text, separate from originals
-  activity/visible-thinking.txt  Available visible thinking text and summaries
-  activity/tools.json         Returned tool calls and results
+The main JSON is a snapshot before any automatic recovery message. It keeps
+the original chat_messages array, branch IDs, available thinking blocks,
+tool records and other returned fields. Its _backup field contains a list
+of visible thinking summaries with message references, local paths and a
+manifest. If _backup was already present, the extension prepends another
+underscore to preserve the original field. Hidden or unreturned reasoning
+cannot be recovered. No live rendering of interactive artifacts is promised.
 
-Optional entries are omitted when empty. Only exposed records can be saved.
-The extension cannot retrieve withheld reasoning, missing message branches,
-deleted files or every interactive artifact version. An output path may refer
-to the latest copy. File ID retrieval is preferred. Unique exact filename
-fallback is documented in the manifest. Workspace-only paths and originals
-with ambiguous identity may need review. The original manifest continues to
-show direct failures even if the subsequent recovery ZIP covers them.
+Every saved record lists its archive and member. The two ZIPs each include
+manifest.json and SHA256SUMS.txt even if the category is empty. Numbered
+filenames keep duplicates distinct. Extracted text is clearly labeled and
+is separate from original files. The artifacts ZIP distinguishes generated
+outputs, inline source and available edit fragments. Missing files remain
+listed in the manifest. The HTML transcript links to the relevant ZIP and
+shows the item path inside it. Extract a ZIP to open its individual files.
+ZIPs use the store method for portability and may be large.
 
-PAUSE, RESUME AND PRIVACY
+PAUSE, RESUME AND NEW BACKUPS
 
-Pause stops at a safe checkpoint. It cannot undo a send. Resume with the
-same profile, extension installation and workspace. Re-enable automatic
-recovery after a reload. Keep Skip prior downloads still on disk checked.
-The extension uses the browser's receipts, existence and size for resume.
-It does not rehash previous archives. A changed workspace timestamp can
-produce a new original snapshot. The first pre-recovery ZIP is retained.
+Pause stops at a safe checkpoint. To continue on the same dashboard, start
+the pending chats. To continue after closing the dashboard, use the same
+installation, workspace, source and archive mode. If you used a picked
+folder, choose that same parent again. Click Resume last backup, leave
+Skip completed items on disk checked and start the pending chats. Enable
+automatic recovery again if desired. The extension rechecks local receipts
+and can reuse matching parts after an interruption. It cannot verify the
+contents of a file changed outside the extension from download metadata
+alone. Keep browser download history during the run.
 
-A separate local record is written BEFORE the Send click. Retry flagged
-chats checks existing recovery requests without automatically resending
-an uncertain or completed prompt. A timeout can mean Claude is still
-working. Check the live chat and retry later. A different filename or
-unrecognized response may require manual download. An interrupted
-composition can leave an unsent draft. Inspect it before sending manually.
-The extension permits at most one automatic attempt per workspace/chat in
-the same installation, including after a crash. Reinstalling the extension
-or clearing browser storage loses local state. Existing visible markers
-provide a second check. Do not run parallel installations.
+New backup starts a separate timestamped directory on the next run. Use a
+new backup for a new snapshot of changed chats. A fresh dashboard defaults
+to a new run unless you choose Resume last backup. Existing files are not
+overwritten. Browser or disk name conflicts may produce numbered filenames.
+The current index and manifest link to the names actually saved.
 
-The extension uses claude.ai host access, scripting in its own recovery
-tabs, downloads to create/check files and power during batches. It uses
-the current browser session and does not read cookie values. Local receipts
-can contain IDs, paths, filenames and checksums. No external archive server
-or analytics service is involved. ZIPs are unencrypted. Chat data, tool
-results and reports may contain sensitive content or signed URLs. Keep
-the entire backup private.
+RECOVERY AND ACCOUNT CHANGES
 
-OTHER SOURCES AND LIMITS
+Automatic ZIP recovery starts off. It can be enabled for live full backups.
+It cannot submit messages in local-export or transcript-only mode. Folder
+mode first checks the four files of the original chat snapshot. Only
+eligible named upload retrieval failures can trigger a message. Missing
+generated files, local storage problems, unnamed text, login failures and
+size limits alone do not trigger one. Browser receipts confirm reported
+completion and byte count, not an independent hash of the whole disk copy.
 
-• Paste chat links uses private https://claude.ai/chat/ addresses.
-• Local conversations.json indexes an extracted Claude export one chat at
-  a time. Transcript mode works offline without Connect. Full mode retrieves
-  associated files. Local export mode never prompts because a historical
-  export cannot establish the current live state of the chat.
-• Original missing-files CSV uses live chats and includes supplied output
-  paths. The separate CSV file downloader is described in CSV-TOOL.txt.
-• Chat archives are built in memory. Limits are 256 MiB per remote file,
-  about 512 MiB for remote files per chat, 1 GiB for the whole original ZIP
-  and 65,534 entries. Recovery validation supports non-encrypted stored or
-  deflated ZIPs with UTF-8 or ASCII names, at most 10,000 entries, 256 MiB
-  per member and 512 MiB expanded. Oversized, unsafe or unsupported bundles
-  are flagged. Browser security controls remain active.
-• The API routes and editor structure are internal to Claude and can
-  change. The batch was tested with simulated browser and Claude responses,
-  including interrupted downloads. No live account was used for these tests.
+The extension opens a private chat tab and checks the chat ID, current
+branch, draft state and original snapshot. It attempts a single tagged
+message that requests a ZIP of original uploads from this chat. This
+changes the chat history and consumes Claude usage. Leave its tab alone.
+The prompt asks Claude to avoid connectors and other chats. Claude controls
+its own behavior. Disable unwanted connectors before unattended recovery.
+No external tool approval dialogs are clicked.
+
+A recovery attempt is recorded before clicking Send. If a response is
+uncertain, Retry flagged chats can look for the matching reply without
+automatically sending another prompt. A previous backup's receipt cannot
+stand in for the new folder's recovery ZIP. The extension tries to fetch
+the previous tagged response again. Review uncertain drafts or missing
+responses manually. Reinstalling or clearing storage loses the local record.
+Do not run multiple installations at once.
+
+A valid matching ZIP goes into that chat's uploads folder. Its JSON log
+keeps the new turns and integrity results. Entry CRCs, paths and available
+manifest claims are checked. A missing manifest or mismatched files stay
+flagged. These checks cannot prove identity against a separately held
+original. The original chat.json remains unchanged after recovery.
+
+OTHER MODES AND LIMITS
+
+• The earlier grouped and per-chat ZIP layouts remain available under
+  Archive contents. Their output and receipt history use the earlier
+  Claude-Archive structure. Grouped output targets 100 chats or 256 MiB
+  per part and saves recovery parts separately.
+• Paste chat links accepts private chat addresses. Local conversations.json
+  works with the extracted array from your export. Transcript mode works
+  offline for local JSON. The original CSV adds chat output references.
+  The standalone CSV tool is described in CSV-TOOL.txt.
+• ZIPs and JSON are unencrypted. Keep the entire folder private. Do not
+  run untrusted files. Only claude.ai receives network requests. The
+  browser handles authentication. The extension uses downloads, scripting
+  for its own recovery tabs and power to request wakefulness while running.
+  Local storage and IndexedDB hold progress and recovery metadata.
+• Internal Claude routes and the page interface can change. Missing or
+  deleted content, unlisted chats and some interactive artifact versions
+  may be unavailable. Limits include 256 MiB per remote file, about
+  512 MiB in remote content per chat and a 1 GiB archive cap. Recovery
+  checks cover standard store/deflate ZIPs up to 10,000 entries and
+  512 MiB expanded. The extension may pause for throttling or sign-in.
+• Tested with simulated browser and network responses and local filesystem
+  checks. Your signed-in Brave profile was not used during development.
