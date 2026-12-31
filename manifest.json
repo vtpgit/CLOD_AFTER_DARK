@@ -1,12 +1,23 @@
 {
   "manifest_version": 3,
-  "name": "Chat File Downloader for Claude",
-  "version": "1.0.0",
-  "description": "Save files listed in your CSV from your signed-in Claude account to a local folder.",
-  "host_permissions": ["https://claude.ai/*"],
+  "name": "Chat Archive for Claude",
+  "version": "3.0.0",
+  "description": "Archive a Claude workspace by date. Optionally request upload recovery in chats with failed direct downloads.",
+  "host_permissions": [
+    "https://claude.ai/*"
+  ],
   "content_security_policy": {
     "extension_pages": "default-src 'self'; script-src 'self'; object-src 'none'; connect-src https://claude.ai; base-uri 'none'"
   },
-  "background": {"service_worker":"launch.js"},
-  "action": {"default_title":"Open file downloader"}
+  "background": {
+    "service_worker": "launch.js"
+  },
+  "action": {
+    "default_title": "Open file downloader"
+  },
+  "permissions": [
+    "downloads",
+    "scripting",
+    "power"
+  ]
 }

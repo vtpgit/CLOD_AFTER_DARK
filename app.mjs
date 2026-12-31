@@ -146,3 +146,5 @@ el("filter").onchange=el("search").oninput=()=>{page=0;display();};
 el("prev").onclick=()=>{page--;display();};
 el("next").onclick=()=>{page++;display();};
 refresh();
+
+if(globalThis.chrome?.runtime?.id) el("install").hidden=true;

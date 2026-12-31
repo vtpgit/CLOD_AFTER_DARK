@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude chat archive</title>
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="archive.css">
+<script type="module" src="dashboard.mjs"></script></head>
+<body>
+<header><div class="wrap brand">
+<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4v16m-7-7 7 7 7-7M5 20v6h22v-6"/></svg>
+Chat archives <span>Local backup for Claude · v3</span>
+<a href="index.html">CSV file downloader ↗</a></div></header>
+<main class="wrap">
+<div class="heading"><div><h1>Archive your conversations</h1>
+<p>Saved by month, date and chat under Downloads / Claude-Archive. Extract 01-original.zip to read the transcript.</p></div>
+<button id="report" disabled>Export run report ↓</button></div>
+<div id="startup">If this notice remains, install the extracted folder through brave://extensions → Developer mode → Load unpacked. Launch the extension from the toolbar.</div>
+<section class="setup">
+<div><h2>1 &nbsp; Account</h2><p>Sign in at <a href="https://claude.ai/" target="_blank" rel="noreferrer">claude.ai ↗</a> in this profile. No API key needed.</p>
+<button id="connect">Connect to Claude</button>
+<select id="org" aria-label="Workspace"><option value="">No workspace connected</option></select>
+<p>Offline transcript mode works with a local JSON export without signing in.</p></div>
+<div><h2>2 &nbsp; Choose a source</h2>
+<select id="source" aria-label="Source">
+<option value="online">All chats in this workspace</option>
+<option value="links">Paste chat links</option>
+<option value="export">Local conversations.json</option>
+<option value="csv">Original missing-files CSV</option>
+</select>
+<textarea id="links" aria-label="Chat links" rows="3" placeholder="https://claude.ai/chat/…&#10;One link per line"></textarea>
+<input type="file" id="input" hidden aria-label="Local source">
+<p id="hint"></p><button id="load">Load chats</button></div>
+<div><h2>3 &nbsp; Archive contents</h2>
+<select id="mode" aria-label="Contents"><option value="full">History + uploads + outputs</option><option value="text">Transcript and inline text only</option></select>
+<p>Includes a readable transcript, the source conversation JSON, a file manifest and SHA-256 checksums.</p>
+<p>Archives are unencrypted. They include available thinking summaries and tool records.</p>
+</div>
+</section>
+<section class="recovery">
+<div><label for="auto"><input type="checkbox" id="auto"> <b>Automatically request ZIP recovery for failed uploads</b></label>
+<p id="explain">After the original ZIP is saved, this opens a Claude tab and sends one message in each affected chat. It changes chat history and uses your Claude quota. Leave the tab alone while recovery runs.</p></div>
+<span id="autoLabel">Read only</span></section>
+<section class="progress">
+<div class="row"><h2 id="count">No chats loaded</h2><span id="stats"></span></div>
+<div class="meter"><i id="ok"></i><i id="bad"></i></div>
+<div class="actions"><button id="test" disabled>Test first selected chat</button>
+<button id="run" class="primary" disabled>Archive pending</button>
+<button id="retry" disabled>Retry flagged chats</button>
+<button id="pause" hidden>Pause</button>
+<label><input id="resume" type="checkbox" checked> Skip prior downloads still on disk</label></div>
+<div id="message" role="status">Connect to list your workspace automatically. Keep this tab open for the entire run.</div>
+</section>
+<div class="row bar"><h2>Conversations</h2><div class="filters">
+<input id="search" type="search" aria-label="Search chats" placeholder="Find a title or chat ID">
+<select id="filter" aria-label="Filter"><option>All chats</option><option>Pending</option><option>Saved</option><option>Existing</option><option>Review</option><option>Failed</option></select>
+</div></div>
+<section class="table">
+<div class="row pagination"><span id="range"></span><div><button id="all">Select matching</button>
+<button id="uploads" hidden>Select chats with uploads</button>
+<button id="none">Clear selection</button></div></div>
+<table><thead><tr><th>Chat</th><th>Status</th><th>Messages</th><th>Results</th></tr></thead><tbody id="rows"></tbody></table>
+<div class="row pagination"><span>Search filters the table. Checked chats form the queue.</span><div><button id="prev">Previous</button> <button id="next">Next</button></div></div>
+</section>
+<details class="help"><summary>Manual recovery if automatic delivery fails</summary>
+<p>Check for an existing recovery reply before using this manually. Only use this after saving the original chat. Pasting the request into Claude changes its history and consumes usage. Review the response. Load the live chat link again with skipping off to include the returned ZIP as a generated file.</p>
+<textarea id="prompt" aria-label="Recovery prompt" rows="5" readonly></textarea>
+<button id="copy">Copy prompt</button></details>
+<footer>Only claude.ai receives network requests. Downloads are built locally. A saved ZIP may contain only the files still available. Review manifest.json for details. The original CSV tool requires a browser with folder picker support.</footer>
+</main></body></html>
