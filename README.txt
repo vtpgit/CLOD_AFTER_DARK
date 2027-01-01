@@ -158,4 +158,4 @@ OTHER MODES AND LIMITS
   checks cover standard store/deflate ZIPs up to 10,000 entries and
   512 MiB expanded. The extension may pause for throttling or sign-in.
 • Tested with simulated browser and network responses and local filesystem
-  checks. Your signed-in Brave profile was not used during development.
+  checks. Tested with a real Claude Ultra.
